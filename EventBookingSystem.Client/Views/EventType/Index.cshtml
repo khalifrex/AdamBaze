@@ -1,0 +1,64 @@
+@model IEnumerable<EventTypeViewModel>
+@{
+    ViewData["Title"] = "Event Types";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Event Types</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Create New Event Type
+    </a>
+</div>
+
+@if (Model?.Any() == true)
+{
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="card-title">@item.TypeName</h5>
+                            <span class="badge bg-primary">@item.EventCount events</span>
+                        </div>
+                        
+                        @if (!string.IsNullOrEmpty(item.Description))
+                        {
+                            <p class="card-text">@item.Description</p>
+                        }
+                        else
+                        {
+                            <p class="card-text text-muted">No description available</p>
+                        }
+                        
+                        <small class="text-muted">Created: @item.CreatedAt.ToString("MMM dd, yyyy")</small>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="btn-group w-100" role="group">
+                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-outline-info">
+                                <i class="fas fa-eye"></i> Details
+                            </a>
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-outline-danger">
+                                <i class="fas fa-trash"></i> Delete
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="text-center">
+        <div class="alert alert-info">
+            <h4>No event types found</h4>
+            <p>There are currently no event types available.</p>
+            <a asp-action="Create" class="btn btn-primary">Create First Event Type</a>
+        </div>
+    </div>
+}

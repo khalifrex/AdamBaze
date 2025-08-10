@@ -1,0 +1,84 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}
+
+/* Custom styles for Event Booking System */
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,.1);
+    transition: all 0.3s ease;
+}
+
+.event-card {
+    transition: all 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.badge-event-type {
+    font-size: 0.75em;
+}
+
+.price-display {
+    font-weight: 600;
+    color: #28a745;
+}
+
+.capacity-badge {
+    background: linear-gradient(45deg, #17a2b8, #6c757d);
+}
+
+.btn-group-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0,0,0,.075);
+}
+
+.alert-dismissible .btn-close {
+    padding: .75rem 1.25rem;
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.search-form {
+    min-width: 300px;
+}
+
+@media (max-width: 768px) {
+    .search-form {
+        min-width: 200px;
+        margin-top: 1rem;
+    }
+}

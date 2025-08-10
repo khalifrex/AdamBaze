@@ -1,0 +1,131 @@
+@model EventTypeViewModel
+@{
+    ViewData["Title"] = "Event Type Details";
+    var events = ViewBag.Events as IEnumerable<EventViewModel>;
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2>@Model.TypeName</h2>
+                <span class="badge bg-primary fs-6">@Model.EventCount Events</span>
+            </div>
+            <div class="card-body">
+                <dl class="row">
+                    <dt class="col-sm-3">Type Name:</dt>
+                    <dd class="col-sm-9">@Model.TypeName</dd>
+                    
+                    <dt class="col-sm-3">Description:</dt>
+                    <dd class="col-sm-9">
+                        @if (!string.IsNullOrEmpty(Model.Description))
+                        {
+                            @Model.Description
+                        }
+                        else
+                        {
+                            <span class="text-muted">No description available</span>
+                        }
+                    </dd>
+                    
+                    <dt class="col-sm-3">Created:</dt>
+                    <dd class="col-sm-9">@Model.CreatedAt.ToString("dddd, MMMM dd, yyyy")</dd>
+                    
+                    <dt class="col-sm-3">Event Count:</dt>
+                    <dd class="col-sm-9">@Model.EventCount events using this type</dd>
+                </dl>
+            </div>
+        </div>
+        
+        @if (events?.Any() == true)
+        {
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>Events of This Type</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Event Name</th>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Price</th>
+                                    <th>Capacity</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var eventItem in events)
+                                {
+                                    <tr>
+                                        <td>@eventItem.EventName</td>
+                                        <td>@eventItem.EventDate.ToString("MMM dd, yyyy")</td>
+                                        <td>@eventItem.Location</td>
+                                        <td>@eventItem.Price.ToString("C")</td>
+                                        <td>@eventItem.Capacity</td>
+                                        <td>
+                                            <a asp-controller="Event" asp-action="Details" asp-route-id="@eventItem.Id" class="btn btn-sm btn-outline-info">
+                                                View
+                                            </a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Edit Event Type
+                    </a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete Event Type
+                    </a>
+                    <hr />
+                    <a asp-controller="Event" asp-action="Create" class="btn btn-success">
+                        <i class="fas fa-plus"></i> Create Event of This Type
+                    </a>
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        @if (events?.Any() == true)
+        {
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6>Quick Stats</h6>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-8">Total Events:</dt>
+                        <dd class="col-4">@events.Count()</dd>
+                        
+                        <dt class="col-8">Upcoming:</dt>
+                        <dd class="col-4">@events.Count(e => e.EventDate > DateTime.Now)</dd>
+                        
+                        <dt class="col-8">Past:</dt>
+                        <dd class="col-4">@events.Count(e => e.EventDate <= DateTime.Now)</dd>
+                        
+                        <dt class="col-8">Total Capacity:</dt>
+                        <dd class="col-4">@events.Sum(e => e.Capacity)</dd>
+                    </dl>
+                </div>
+            </div>
+        }
+    </div>
+</div>
